@@ -1,0 +1,20 @@
+class Solution {
+public:
+    vector<int> productExceptSelf(vector<int>& nums) {
+        vector<int> answer;
+        int prefix = 1;
+        int postfix = 1;
+
+        for (int i = 0; i<nums.size(); i++) {
+            answer.push_back(prefix);
+            prefix *= nums[i];
+        }
+
+        for (int i = nums.size() - 1; i>-1; i--) {
+            answer[i] *= postfix;
+            postfix *= nums[i];
+        }
+
+        return answer;
+    }
+};
